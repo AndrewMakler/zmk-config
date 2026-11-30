@@ -11,13 +11,13 @@
 
 / {
     behaviors {
-        // Backslash normally; Left Alt + backslash sends Delete (Alt is not sent with it)
+        // Backslash normally; Left Ctrl + backslash sends Delete (Ctrl is not sent with it)
         bslh_del: bslh_del {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
-            display-name = "Backslash, Alt = Delete";
+            display-name = "Backslash, Ctrl = Delete";
             bindings = <&kp BSLH>, <&kp DEL>;
-            mods = <(MOD_LALT)>;
+            mods = <(MOD_LCTL)>;
         };
     };
 
