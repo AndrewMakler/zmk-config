@@ -17,13 +17,22 @@
 
 / {
     behaviors {
-        // Backslash normally; Left Ctrl + backslash sends Delete (Ctrl is not sent with it)
+        // Backslash normally; Ctrl (left or right) + backslash sends Delete (Ctrl is not sent with it)
         bslh_del: bslh_del {
             compatible = "zmk,behavior-mod-morph";
             #binding-cells = <0>;
             display-name = "Backslash, Ctrl = Delete";
             bindings = <&kp BSLH>, <&kp DEL>;
-            mods = <(MOD_LCTL)>;
+            mods = <(MOD_LCTL|MOD_RCTL)>;
+        };
+
+        // Backspace normally; Ctrl (left or right) + Backspace sends Mute/Unmute (Ctrl is not sent with it)
+        bs_mute: bs_mute {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            display-name = "Backspace, Ctrl = Mute";
+            bindings = <&kp BSPC>, <&kp C_MUTE>;
+            mods = <(MOD_LCTL|MOD_RCTL)>;
         };
 
         // Right Arrow normally; Right Ctrl + this key sends Print Screen (Ctrl is not sent with it)
@@ -48,8 +57,9 @@
 // |  CTL  |  ALT  |  WIN  |            SPACE              |  MO(1)|ALT/LT |CTL/DN  | RIGHT |
 // ------------------------------------------------------------------------------------------
 // Right Shift / Alt / Ctrl: tap = arrow, hold = modifier. RIGHT: Right Ctrl + it = Print Screen
+// Ctrl + "|" = Delete, Ctrl + BKSP = Mute/Unmute
             bindings = <
-    &gresc  &kp N1 &kp N2 &kp N3 &kp N4 &kp N5 &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp MINUS &kp EQUAL  &kp BSPC &kp BSPC
+    &gresc  &kp N1 &kp N2 &kp N3 &kp N4 &kp N5 &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &kp MINUS &kp EQUAL  &bs_mute &bs_mute
     &kp TAB  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp LBKT  &kp RBKT  &bslh_del
     &kp CLCK  &kp A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &kp SEMI &kp SQT           &kp RET
     &kp LSHFT   &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA &kp DOT &kp FSLH   &mt RSHFT UP &mo 1
